@@ -16,6 +16,9 @@ class PyTypesPsutil(PythonPackage):
     license("Apache-2.0")
 
     version(
+        "7.2.2.20261217", sha256="750b33c29a19f4932df8de26f583c29220c2b830261a682310dc09520d468697"
+    )
+    version(
         "7.2.2.20260408", sha256="e8053450685965b8cd52afb62569073d00ea9967ae78bb45dff5f606847f97f2"
     )
     version(
@@ -34,7 +37,7 @@ class PyTypesPsutil(PythonPackage):
         depends_on("python@3.9:", when="@7.0.0.20250218:")
 
     def url_for_version(self, version):
-        if self.spec.satisfies("@6.1.0.20241221:"):
+        if version >= Version("6.1.0.20241221"):
             name = "types_psutil"
         else:
             name = "types-psutil"
